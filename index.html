@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://myvizionstudio.com/">
 <meta property="og:image" content="https://myvizionstudio.com/assets/hero.jpg">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" type="image/png" href="assets/logo-favicon.png">
+<link rel="apple-touch-icon" href="assets/logo-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -57,10 +57,13 @@ header.scrolled{background:#0e0e11f2;backdrop-filter:blur(10px);border-color:var
 .nav{display:flex;align-items:center;gap:16px;padding-block:18px;transition:padding .35s}
 header.scrolled .nav{padding-block:11px}
 .brand{display:flex;align-items:center;gap:13px;color:var(--ink)}
-.brand img{width:42px;height:42px;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
-.brand .word{font-family:var(--disp);font-size:1.34rem;font-weight:700;line-height:1;white-space:nowrap}
+.brand img{width:44px;height:44px;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 6px 18px #00000070;transition:transform .35s cubic-bezier(.2,.8,.25,1)}
+.brand:hover img{transform:translateY(-2px) rotate(-2deg)}
+.brand .word{font-family:var(--disp);font-size:1.34rem;font-weight:700;line-height:1;white-space:nowrap;letter-spacing:-.015em}
+.brand .word .wl{font-weight:500;color:var(--ink-dim)}
 .brand .word b{color:var(--acc-bright);font-weight:700}
-.brand small{display:block;font-family:var(--sans);font-size:.6rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint);margin-top:4px;white-space:nowrap}
+.brand small{display:flex;align-items:center;gap:7px;font-family:var(--sans);font-size:.6rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint);margin-top:5px;white-space:nowrap}
+.brand small::before{content:"";width:6px;height:6px;background:var(--acc);border-radius:1.5px;flex:0 0 auto}
 .nav nav{margin-left:auto;display:flex;gap:30px}
 .nav nav a{color:var(--ink-dim);font-size:.92rem;font-weight:500}
 .nav nav a:hover{color:var(--acc-bright)}
@@ -233,8 +236,8 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{animation-dura
 <header id="top">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="MyVizionStudio home">
-      <img src="assets/mark.jpg" alt="MyVizionStudio mark">
-      <span><span class="word">My<b>Vizion</b>Studio</span><small>The Test Ground</small></span>
+      <img src="assets/logo-mark.png" alt="MyVizionStudio — Layers V logo">
+      <span><span class="word"><span class="wl">My</span><b>Vizion</b><span class="wl">Studio</span></span><small>The Test Ground</small></span>
     </a>
     <nav>
       <a href="#idea">The Idea</a>
@@ -419,8 +422,8 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{animation-dura
   <div class="wrap">
     <div class="foot">
       <a class="brand" href="#top">
-        <img src="assets/mark.jpg" alt="" style="width:34px;height:34px;border-radius:8px">
-        <span><span class="word" style="font-size:1.1rem">My<b>Vizion</b>Studio</span><small>The Test Ground</small></span>
+        <img src="assets/logo-mark.png" alt="" style="width:36px;height:36px;border-radius:9px">
+        <span><span class="word" style="font-size:1.1rem"><span class="wl">My</span><b>Vizion</b><span class="wl">Studio</span></span><small>The Test Ground</small></span>
       </a>
       <nav>
         <a href="https://jon-beatz.com">JonBeatz</a>

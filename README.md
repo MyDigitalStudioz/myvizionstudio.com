@@ -10,7 +10,7 @@ Baked static site: a single `index.html` with inline CSS/JS (Google Fonts the on
 
 - `index.html` — the whole site
 - `assets/hero.jpg` — original generated art: a dark design playground of floating glass panels and wireframes (crimson neon, no books — this is not a book site)
-- `assets/mark.jpg`, `assets/mark-512.png`, `assets/icon-180.png`, `assets/favicon.png` — the crimson-V monogram
+- `assets/logo-*.png` — the **Layers V logo** (Jon's pick from 6 candidates, 2026-12-20): frosted glass layers with a red V on the middle layer + selection handles; `logo-lockup.png` is the full horizontal lockup (mark + treated wordmark + tagline, transparent, rendered from `lockup.html`). The wordmark treatment: My/Studio in light 500 weight, Vizion bold accent, tagline with accent-square bullet.
 
 ## What's being tested on the page (v2, 2026-12-20)
 

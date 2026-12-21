@@ -1,61 +1,71 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-accent="crimson">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MyVizionStudio | The Name Over The Door</title>
-<meta name="description" content="MyVizionStudio is the studio name over the whole Vizion family — BookVizion, VizionPress, WavWorkz and DigitalStudioz. One name, several doors, all of them open.">
-<meta property="og:title" content="MyVizionStudio | The Name Over The Door">
-<meta property="og:description" content="The studio name that covers the Vizion family: BookVizion, VizionPress, WavWorkz, DigitalStudioz.">
+<title>MyVizionStudio | The Test Ground</title>
+<meta name="description" content="MyVizionStudio is the test ground for JonBeatz, DigitalStudioz, BookVizion and reWavz — an umbrella playground where the best ideas, designs and UI/UX experiments get tried, broken and dialed in.">
+<meta property="og:title" content="MyVizionStudio | The Test Ground">
+<meta property="og:description" content="The best-ideas playground for the whole family of studios. Break it here. Ship it there.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://myvizionstudio.com/">
-<meta property="og:image" content="https://myvizionstudio.com/assets/desk.jpg">
+<meta property="og:image" content="https://myvizionstudio.com/assets/hero.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#12100d; --bg2:#171410; --panel:#1d1915; --panel2:#241e17;
-  --ink:#f2ead8; --ink-dim:#cfc3ab; --ink-faint:#978b74;
-  --gold:#c9a24a; --gold-bright:#eec26e; --gold-deep:#8a6d2f;
-  --line:#c9a24a38; --line-soft:#f2ead814;
-  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+  --bg:#0e0e11; --bg2:#121216; --panel:#17171c; --panel2:#1d1d23;
+  --ink:#f2f0ea; --ink-dim:#c7c3b8; --ink-faint:#8b877c;
+  --acc:#e5484d; --acc-bright:#ff6b6f; --acc-deep:#8f2b2e;
+  --line:#e5484d38; --line-soft:#f2f0ea14;
+  --disp:"Space Grotesk",system-ui,sans-serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
   --maxw:1180px; --rad:16px;
 }
+html[data-accent="gold"]{--acc:#c9a24a;--acc-bright:#eec26e;--acc-deep:#8a6d2f;--line:#c9a24a38}
+html[data-accent="bolt"]{--acc:#00c853;--acc-bright:#00e676;--acc-deep:#007a33;--line:#00c85338}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
-a{color:var(--gold-bright);text-decoration:none}
-a:hover{color:var(--gold)}
-::selection{background:var(--gold);color:#171106}
+a{color:var(--acc-bright);text-decoration:none}
+a:hover{color:var(--acc)}
+::selection{background:var(--acc);color:#14060a}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:.005em}
-.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
-.rule{width:64px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:18px 0 22px}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.08}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--acc-bright)}
+.rule{width:64px;height:2px;background:linear-gradient(90deg,var(--acc),transparent);margin:18px 0 22px}
 section{padding:110px 0}
 section[id]{scroll-margin-top:92px}
-.sec-head{max-width:640px;margin-bottom:54px}
+.sec-head{max-width:660px;margin-bottom:54px}
 .sec-head h2{font-size:clamp(2rem,4.4vw,3.1rem);margin-top:14px}
 .sec-head p{color:var(--ink-dim);margin-top:14px;font-size:1.05rem}
 
+/* ---------- progress + grid overlay ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc-deep),var(--acc-bright));z-index:100}
+#gridOverlay{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:
+   repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100%/12)),
+   repeating-linear-gradient(0deg, #f2f0ea10 0 1px, transparent 1px 28px)}
+body.show-grid #gridOverlay{opacity:.5}
+
 /* ---------- header ---------- */
 header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
-header.scrolled{background:#12100df2;backdrop-filter:blur(10px);border-color:var(--line-soft)}
+header.scrolled{background:#0e0e11f2;backdrop-filter:blur(10px);border-color:var(--line-soft)}
 .nav{display:flex;align-items:center;gap:16px;padding-block:18px;transition:padding .35s}
 header.scrolled .nav{padding-block:11px}
 .brand{display:flex;align-items:center;gap:13px;color:var(--ink)}
 .brand img{width:42px;height:42px;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
-.brand .word{font-family:var(--serif);font-size:1.38rem;font-weight:600;letter-spacing:.01em;line-height:1;white-space:nowrap}
-.brand .word b{color:var(--gold-bright);font-weight:600}
+.brand .word{font-family:var(--disp);font-size:1.34rem;font-weight:700;line-height:1;white-space:nowrap}
+.brand .word b{color:var(--acc-bright);font-weight:700}
 .brand small{display:block;font-family:var(--sans);font-size:.6rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint);margin-top:4px;white-space:nowrap}
 .nav nav{margin-left:auto;display:flex;gap:30px}
 .nav nav a{color:var(--ink-dim);font-size:.92rem;font-weight:500}
-.nav nav a:hover{color:var(--gold-bright)}
-.nav .cta{margin-left:8px;border:1px solid var(--gold);color:var(--gold-bright);padding:9px 18px;border-radius:12px;font-size:.9rem;font-weight:600;transition:.25s;white-space:nowrap}
-.nav .cta:hover{background:var(--gold);color:#171106}
+.nav nav a:hover{color:var(--acc-bright)}
+.nav .cta{margin-left:8px;border:1px solid var(--acc);color:var(--acc-bright);padding:9px 18px;border-radius:12px;font-size:.9rem;font-weight:600;transition:.25s;white-space:nowrap}
+.nav .cta:hover{background:var(--acc);color:#fff}
 .mnav{display:none}
 @media(max-width:820px){
   .nav nav{display:none}
@@ -63,133 +73,152 @@ header.scrolled .nav{padding-block:11px}
   header.scrolled .nav{padding-block:9px 13px}
   .brand{gap:10px}
   .brand img{width:36px;height:36px;border-radius:9px}
-  .brand .word{font-size:1.08rem}
+  .brand .word{font-size:1.06rem}
   .brand small{font-size:.5rem;letter-spacing:.2em}
   .nav .cta{margin-left:auto;padding:8px 13px;font-size:.84rem;border-radius:11px}
   .mnav{display:block;border-top:1px solid var(--line-soft)}
   .mnav-in{display:flex;gap:27px;overflow-x:auto;padding-top:10px;padding-bottom:11px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .mnav-in::-webkit-scrollbar{display:none}
   .mnav-in a{color:var(--ink-dim);font-size:.88rem;font-weight:500;white-space:nowrap}
-  .mnav-in a:active,.mnav-in a:hover{color:var(--gold-bright)}
+  .mnav-in a:active,.mnav-in a:hover{color:var(--acc-bright)}
   .btn{padding:13px 20px;font-size:.93rem}
   section[id]{scroll-margin-top:128px}
 }
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:150px 0 90px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;z-index:-2}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 38%;animation:kenburns 34s ease-in-out infinite alternate}
-@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-1.6%)}}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#12100da8 0%,#12100d42 34%,#12100dd6 76%,var(--bg) 100%)}
-.spark{position:absolute;border-radius:50%;background:var(--gold-bright);opacity:0;z-index:-1;animation:twinkle var(--d,5s) ease-in-out var(--dl,0s) infinite}
-@keyframes twinkle{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:.85;transform:translateY(-9px)}}
-.hero h1{font-size:clamp(2.9rem,7.4vw,5.4rem);max-width:13ch;margin-top:20px}
-.hero h1 em{font-style:italic;font-weight:500;color:var(--gold-bright)}
-.hero p.lede{max-width:56ch;color:var(--ink-dim);font-size:1.16rem;margin-top:24px}
+.hero-bg{position:absolute;inset:0;z-index:-3}
+.hero-bg img{width:100%;height:112%;object-fit:cover;object-position:center 30%;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e0e11b8 0%,#0e0e1166 34%,#0e0e11d9 78%,var(--bg) 100%)}
+#dots{position:absolute;inset:0;z-index:-2;width:100%;height:100%}
+.scene{position:absolute;inset:0;z-index:-1;perspective:1100px;pointer-events:none}
+.panel3d{position:absolute;border:1px solid var(--line);border-radius:14px;background:linear-gradient(150deg,#ffffff10,#ffffff03);backdrop-filter:blur(2px);box-shadow:0 30px 60px #00000080;will-change:transform}
+.panel3d::before{content:"";position:absolute;inset:10px;border:1px dashed #f2f0ea1f;border-radius:9px}
+.panel3d .dot{position:absolute;width:9px;height:9px;border:1.5px solid var(--acc-bright);background:#0e0e11;border-radius:2px}
+.p-a{width:300px;height:200px;right:7%;top:19%}
+.p-b{width:210px;height:150px;right:24%;top:52%}
+.p-c{width:150px;height:110px;right:3%;top:56%}
+@media(max-width:900px){.p-a{width:190px;height:130px;right:4%;top:15%}.p-b{display:none}.p-c{width:110px;height:82px;right:8%;top:44%}}
+.hero h1{font-size:clamp(2.9rem,7.4vw,5.4rem);max-width:14ch;margin-top:20px}
+.hero h1 em{font-style:normal;color:var(--acc-bright)}
+.hero p.lede{max-width:57ch;color:var(--ink-dim);font-size:1.16rem;margin-top:24px}
 .hero p.lede b{color:var(--ink);font-weight:600}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
-.btn{display:inline-block;padding:14px 28px;border-radius:14px;font-weight:600;font-size:.98rem;transition:.25s;border:1px solid transparent;white-space:nowrap}
-.btn-gold{background:linear-gradient(110deg,var(--gold-deep) 0%,var(--gold) 24%,#f0d48a 42%,var(--gold-bright) 56%,#c99f42 76%,var(--gold-deep) 100%);background-size:230% 100%;animation:aurora 7s ease-in-out infinite alternate;color:#1d1404;box-shadow:0 8px 30px #c9a24a38}
-@keyframes aurora{from{background-position:0% 50%}to{background-position:100% 50%}}
-.btn-gold:hover{transform:translateY(-2px);color:#1d1404;box-shadow:0 14px 38px #c9a24a4d}
-.btn-ghost{border-color:#f2ead945;color:var(--ink)}
-.btn-ghost:hover{border-color:var(--gold);color:var(--gold-bright)}
+.btn{display:inline-block;padding:14px 28px;border-radius:14px;font-weight:600;font-size:.98rem;transition:.25s;border:1px solid transparent;white-space:nowrap;cursor:pointer;font-family:var(--sans)}
+.btn-acc{background:linear-gradient(110deg,var(--acc-deep) 0%,var(--acc) 26%,var(--acc-bright) 52%,var(--acc) 78%,var(--acc-deep) 100%);background-size:230% 100%;animation:flow 7s ease-in-out infinite alternate;color:#fff;box-shadow:0 8px 30px #00000060}
+@keyframes flow{from{background-position:0% 50%}to{background-position:100% 50%}}
+.btn-acc:hover{transform:translateY(-2px);color:#fff}
+.btn-ghost{border-color:#f2f0ea45;color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--acc);color:var(--acc-bright)}
 .hero-note{margin-top:30px;font-size:.85rem;color:var(--ink-faint);letter-spacing:.06em}
-.hero-note i{color:var(--gold);font-style:normal}
+.hero-note i{color:var(--acc-bright);font-style:normal}
+.scroll-cue{margin-top:44px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint);display:flex;align-items:center;gap:12px}
+.scroll-cue::after{content:"";width:54px;height:1px;background:linear-gradient(90deg,var(--acc),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleX(.4);opacity:.4}50%{transform:scaleX(1);opacity:1}}
 
 /* ---------- marquee ---------- */
 .marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:15px 0;white-space:nowrap}
-.marquee-track{display:inline-flex;animation:scroll 32s linear infinite;will-change:transform}
-.marquee span{font-family:var(--serif);font-size:1.06rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);padding:0 26px}
-.marquee span i{color:var(--gold);font-style:normal;padding-right:52px}
+.marquee-track{display:inline-flex;animation:scroll 30s linear infinite;will-change:transform}
+.marquee span{font-family:var(--disp);font-size:1rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim);padding:0 26px}
+.marquee span i{color:var(--acc-bright);font-style:normal;padding-right:52px}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
-/* ---------- about ---------- */
-.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
-@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:40px}}
-.about-art{position:relative}
-.about-art .frame{border-radius:var(--rad);overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px #00000090}
-.about-art .frame img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3.4}
-.about-art .badge{position:absolute;right:-14px;bottom:-14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 18px 44px #000000a0}
-.about-art .badge img{width:40px;height:40px;border-radius:8px}
-.about-art .badge b{font-family:var(--serif);font-size:1rem;display:block;line-height:1.2}
-.about-art .badge small{color:var(--ink-faint);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
-.about-copy h2{font-size:clamp(2rem,4.4vw,3.1rem);margin-top:14px}
-.about-copy p{color:var(--ink-dim);margin-top:18px}
-.about-copy p b{color:var(--ink)}
+/* ---------- idea ---------- */
+.idea-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}
+@media(max-width:860px){.idea-grid{grid-template-columns:1fr;gap:40px}}
+.idea-copy h2{font-size:clamp(2rem,4.4vw,3.1rem);margin-top:14px}
+.idea-copy p{color:var(--ink-dim);margin-top:18px}
+.idea-copy p b{color:var(--ink)}
 .stats{display:flex;gap:44px;margin-top:36px;flex-wrap:wrap}
-.stats div b{font-family:var(--serif);font-size:2rem;color:var(--gold-bright);display:block;line-height:1}
+.stats div b{font-family:var(--disp);font-size:2.1rem;color:var(--acc-bright);display:block;line-height:1}
 .stats div span{font-size:.8rem;color:var(--ink-faint);letter-spacing:.1em;text-transform:uppercase}
+.rules{background:linear-gradient(180deg,var(--panel2),#131318);border:1px solid var(--line-soft);border-radius:var(--rad);padding:34px 32px}
+.rules h3{font-size:1.25rem;margin-bottom:8px}
+.rules ul{list-style:none}
+.rules li{padding:13px 0;border-top:1px dashed #f2f0ea1c;color:var(--ink-dim);font-size:.97rem}
+.rules li:first-of-type{border-top:none}
+.rules li b{color:var(--ink);font-family:var(--disp);font-weight:600}
+.rules li::before{content:"▸ ";color:var(--acc-bright)}
 
-/* ---------- family cards ---------- */
-.family{background:var(--bg2);border-block:1px solid var(--line-soft)}
-.fam-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:860px){.fam-grid{grid-template-columns:1fr}}
-.fam{display:block;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--rad);overflow:hidden;color:var(--ink);transition:transform .3s,border-color .3s,box-shadow .3s}
-.fam:hover{transform:translateY(-6px);border-color:var(--line);box-shadow:0 24px 50px #00000070;color:var(--ink)}
-.fam .art{height:210px;overflow:hidden}
-.fam .art img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.fam:hover .art img{transform:scale(1.05)}
-.fam .body{padding:28px 30px 30px}
-.fam small{font-size:.68rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
-.fam h3{font-size:1.55rem;margin:10px 0 8px}
-.fam p{color:var(--ink-dim);font-size:.97rem}
-.fam .go{margin-top:16px;font-weight:600;font-size:.92rem;color:var(--gold-bright)}
+/* ---------- benches (sticky stack) ---------- */
+.benches{background:var(--bg2);border-block:1px solid var(--line-soft)}
+.bench{position:sticky;border-radius:20px;padding:44px 46px;margin-bottom:26px;border:1px solid var(--line-soft);box-shadow:0 -14px 44px #00000055;will-change:transform;transform-origin:top center}
+@media(max-width:700px){.bench{padding:32px 26px}}
+.bench .num{font-family:var(--disp);font-size:.8rem;font-weight:700;letter-spacing:.3em;color:var(--acc-bright)}
+.bench h3{font-size:clamp(1.7rem,3.6vw,2.5rem);margin:12px 0 12px}
+.bench p{color:var(--ink-dim);max-width:56ch}
+.bench .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.chip{font-size:.76rem;font-weight:600;letter-spacing:.06em;border:1px solid var(--line);color:var(--ink-dim);border-radius:999px;padding:5px 13px;background:#00000030}
+.bench .go{margin-top:22px;font-weight:600;font-size:.93rem}
+.b-1{top:96px;background:linear-gradient(150deg,#221318,#141216)}
+.b-2{top:112px;background:linear-gradient(150deg,#191922,#121216)}
+.b-3{top:128px;background:linear-gradient(150deg,#221d13,#141216)}
+.b-4{top:144px;background:linear-gradient(150deg,#132019,#121614)}
+@media(max-width:820px){.b-1{top:118px}.b-2{top:132px}.b-3{top:146px}.b-4{top:160px}}
 
-/* ---------- shelf (pure-CSS books) ---------- */
-.shelf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;perspective:1200px}
-@media(max-width:1023px){.shelf-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.shelf-grid{grid-template-columns:1fr;max-width:300px;margin:0 auto}}
-.book{transition:transform .45s cubic-bezier(.2,.8,.25,1)}
-.book:hover{transform:translateY(-10px) rotateY(-7deg)}
-.book .cover{aspect-ratio:1/1.22;border-radius:5px 12px 12px 5px;padding:24px 20px;display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:inset 5px 0 12px #00000055,inset -2px 0 3px #ffffff14,0 22px 44px #00000080}
-.book .cover::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:#00000040}
-.book .cover::after{content:"✦ ✦ ✦";position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:.6rem;letter-spacing:.5em;opacity:.55}
-.book .cover .k{font-size:.6rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
-.book .cover h3{font-size:1.42rem;margin-top:12px;line-height:1.16}
-.book .cover .by{margin-top:auto;font-size:.8rem;opacity:.85}
-.bc-1{background:linear-gradient(155deg,#31572f,#1d3319);color:#f3e9c8}
-.bc-2{background:linear-gradient(155deg,#8c2f22,#5c1a10);color:#f6e3c2}
-.bc-3{background:linear-gradient(155deg,#7a4d16,#4a2d0c);color:#f6e7c4}
-.bc-4{background:linear-gradient(155deg,#5c1f1f,#381110);color:#f6dfc0}
-.book .meta{padding:16px 4px 0}
-.book .meta b{font-family:var(--serif);font-size:1.02rem;display:block}
-.book .meta span{font-size:.84rem;color:var(--ink-faint)}
-.pill{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);color:var(--gold-bright);border-radius:999px;padding:3px 10px;margin-top:9px}
-.pill.soon{border-color:#f2ead92b;color:var(--ink-faint)}
+/* ---------- turntable (3D scroll carousel) ---------- */
+.turntable{height:300vh;position:relative;padding:0}
+.tt-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.tt-head{text-align:center;padding:0 24px}
+.tt-head h2{font-size:clamp(1.9rem,4.2vw,2.9rem);margin-top:12px}
+.tt-stage{perspective:1400px;height:380px;margin-top:26px;position:relative}
+.tt-glow{position:absolute;left:50%;top:56%;width:820px;height:420px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,var(--acc) 0%,transparent 62%);opacity:.13;pointer-events:none}
+.tt-ghost{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);font-family:var(--disp);font-weight:700;font-size:clamp(7rem,22vw,17rem);letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px #f2f0ea17;pointer-events:none;user-select:none}
+.tt-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.tt-card{position:absolute;left:-130px;top:-95px;width:260px;height:190px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,#1e1e24ee,#121216ee);box-shadow:0 24px 50px #00000090;padding:22px;backface-visibility:hidden}
+.tt-card .glyph{font-size:1.6rem;color:var(--acc-bright);font-family:var(--disp)}
+.tt-card h3{font-size:1.2rem;margin:12px 0 6px}
+.tt-card p{font-size:.86rem;color:var(--ink-dim);line-height:1.5}
+.tt-hint{text-align:center;color:var(--ink-faint);font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;margin-top:8px}
+@media(max-width:700px){.tt-card{left:-105px;top:-85px;width:210px;height:170px;padding:17px}.tt-stage{height:320px}}
+
+/* ---------- playground ---------- */
+.playground{background:var(--bg2);border-block:1px solid var(--line-soft)}
+.pg-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:start}
+@media(max-width:900px){.pg-grid{grid-template-columns:1fr;gap:38px}}
+.controls{display:grid;gap:26px}
+.ctl h3{font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:13px;font-family:var(--sans);font-weight:700}
+.swatches{display:flex;gap:11px}
+.swatch{width:46px;height:46px;border-radius:13px;border:2px solid transparent;cursor:pointer;transition:.2s;position:relative}
+.swatch[data-set="crimson"]{background:linear-gradient(140deg,#ff6b6f,#8f2b2e)}
+.swatch[data-set="gold"]{background:linear-gradient(140deg,#eec26e,#8a6d2f)}
+.swatch[data-set="bolt"]{background:linear-gradient(140deg,#00e676,#007a33)}
+.swatch.on{border-color:var(--ink);transform:translateY(-3px)}
+.swatch span{position:absolute;inset:auto 0 -22px;font-size:.68rem;color:var(--ink-faint);text-align:center;letter-spacing:.08em}
+.toggles{display:grid;gap:11px}
+.toggle{display:flex;align-items:center;gap:13px;background:var(--panel);border:1px solid var(--line-soft);border-radius:12px;padding:13px 16px;cursor:pointer;font-size:.95rem;font-weight:500;color:var(--ink);text-align:left;font-family:var(--sans);width:100%}
+.toggle .pill-sw{margin-left:auto;width:42px;height:23px;border-radius:999px;background:#2a2a31;position:relative;transition:.25s;flex:0 0 auto}
+.toggle .pill-sw::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#8b877c;transition:.25s}
+.toggle.on .pill-sw{background:var(--acc-deep)}
+.toggle.on .pill-sw::after{left:22px;background:var(--acc-bright)}
+.stage{perspective:1100px}
+.specimen{background:linear-gradient(160deg,var(--panel2),#101013);border:1px solid var(--line);border-radius:20px;padding:40px 38px;will-change:transform;transform-style:preserve-3d;box-shadow:0 34px 80px #00000080}
+.specimen .tag{transform:translateZ(38px)}
+.specimen h3{font-size:clamp(1.6rem,3.4vw,2.3rem);margin:14px 0 10px;transform:translateZ(30px)}
+.specimen p{color:var(--ink-dim);transform:translateZ(22px)}
+.specimen .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;transform:translateZ(28px)}
+.specimen .mini{margin-top:28px;border-top:1px dashed #f2f0ea1c;padding-top:18px;font-size:.85rem;color:var(--ink-faint);transform:translateZ(16px)}
+.pg-note{color:var(--ink-dim);font-size:.95rem;margin-top:22px}
+.pg-note b{color:var(--ink)}
 
 /* ---------- band ---------- */
-.band{position:relative;padding:140px 0;overflow:hidden;text-align:center;background:var(--bg2);border-block:1px solid var(--line-soft)}
-.band blockquote{font-family:var(--serif);font-size:clamp(2.1rem,5.2vw,3.8rem);font-weight:600;max-width:22ch;margin:0 auto;line-height:1.15}
-.band blockquote em{color:var(--gold-bright);font-style:italic;font-weight:500}
+.band{padding:140px 0;text-align:center;background:var(--bg)}
+.band blockquote{font-family:var(--disp);font-size:clamp(2.1rem,5.4vw,3.9rem);font-weight:700;max-width:20ch;margin:0 auto;line-height:1.14}
+.band blockquote em{color:var(--acc-bright);font-style:normal}
 .band p{margin-top:22px;color:var(--ink-dim);letter-spacing:.28em;text-transform:uppercase;font-size:.74rem;font-weight:600}
-
-/* ---------- contact ---------- */
-.contact{background:linear-gradient(180deg,var(--bg),#0d0b09)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
-@media(max-width:860px){.contact-grid{grid-template-columns:1fr;gap:40px}}
-.contact h2{font-size:clamp(2rem,4.4vw,3.1rem);margin-top:14px}
-.contact p{color:var(--ink-dim);margin-top:16px}
-.contact .mail{margin-top:26px;font-family:var(--serif);font-size:1.25rem}
-form{display:grid;gap:14px}
-label{font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
-input,textarea{width:100%;background:#0c0a08;border:1px solid #f2ead924;border-radius:12px;color:var(--ink);padding:14px 16px;font:inherit;font-size:.98rem;margin-top:7px;transition:border-color .25s}
-input:focus,textarea:focus{outline:none;border-color:var(--gold)}
-textarea{resize:vertical;min-height:120px}
-.form-note{font-size:.85rem;color:var(--ink-faint)}
-.form-ok{display:none;background:#22331c;border:1px solid #7fb06966;color:#cfe6bd;border-radius:12px;padding:16px 18px;font-size:.95rem}
 
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line-soft);padding:44px 0 54px;color:var(--ink-faint);font-size:.9rem}
 .foot{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
-.foot nav{margin-left:auto;display:flex;gap:24px}
+.foot nav{margin-left:auto;display:flex;gap:24px;flex-wrap:wrap}
 .foot nav a{color:var(--ink-faint)}
-.foot nav a:hover{color:var(--gold-bright)}
-.foot-base{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;border-top:1px dashed #f2ead914;padding-top:20px}
+.foot nav a:hover{color:var(--acc-bright)}
+.foot-base{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;border-top:1px dashed #f2f0ea14;padding-top:20px}
 
-/* ---------- reveal ---------- */
+/* ---------- reveal / motion ---------- */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.25,1)}
 .rv.in{opacity:1;transform:none}
+body.no-motion *,body.no-motion *::before,body.no-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -198,190 +227,191 @@ footer{border-top:1px solid var(--line-soft);padding:44px 0 54px;color:var(--ink
 </style>
 </head>
 <body>
+<div id="progress"></div>
+<div id="gridOverlay"></div>
 
 <header id="top">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="MyVizionStudio home">
-      <img src="assets/mark.jpg" alt="MyVizionStudio monogram">
-      <span><span class="word">My<b>Vizion</b>Studio</span><small>The Vizion Family Studio</small></span>
+      <img src="assets/mark.jpg" alt="MyVizionStudio mark">
+      <span><span class="word">My<b>Vizion</b>Studio</span><small>The Test Ground</small></span>
     </a>
     <nav>
-      <a href="#name">The Name</a>
-      <a href="#family">The Family</a>
-      <a href="#shelf">The Shelf</a>
-      <a href="#contact">Contact</a>
+      <a href="#idea">The Idea</a>
+      <a href="#benches">The Benches</a>
+      <a href="#turntable">The Turntable</a>
+      <a href="#playground">The Playground</a>
     </nav>
-    <a class="cta" href="#family">Meet the Family</a>
+    <a class="cta" href="#playground">Start Playing</a>
   </div>
   <div class="mnav"><div class="wrap mnav-in">
-    <a href="#name">The Name</a>
-    <a href="#family">The Family</a>
-    <a href="#shelf">The Shelf</a>
-    <a href="#contact">Contact</a>
+    <a href="#idea">The Idea</a>
+    <a href="#benches">The Benches</a>
+    <a href="#turntable">The Turntable</a>
+    <a href="#playground">The Playground</a>
   </div></div>
 </header>
 
 <section class="hero" id="hero">
-  <div class="hero-bg"><img src="assets/desk.jpg" alt="The publisher's desk at night, lit by a brass lamp"></div>
+  <div class="hero-bg"><img id="heroArt" src="assets/hero.jpg" alt="A dark design playground of floating glass panels and wireframes"></div>
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="scene" id="scene" aria-hidden="true">
+    <div class="panel3d p-a" data-depth="26"><span class="dot" style="left:-5px;top:-5px"></span><span class="dot" style="right:-5px;top:-5px"></span><span class="dot" style="left:-5px;bottom:-5px"></span><span class="dot" style="right:-5px;bottom:-5px"></span></div>
+    <div class="panel3d p-b" data-depth="48"><span class="dot" style="left:-5px;top:-5px"></span><span class="dot" style="right:-5px;bottom:-5px"></span></div>
+    <div class="panel3d p-c" data-depth="70"><span class="dot" style="right:-5px;top:-5px"></span><span class="dot" style="left:-5px;bottom:-5px"></span></div>
+  </div>
   <div class="wrap">
-    <p class="eyebrow rv">MyVizionStudio · The Family Studio</p>
-    <h1 class="rv">The name over <em>the door.</em></h1>
-    <p class="lede rv">MyVizionStudio is the studio name that covers the whole Vizion family — <b>BookVizion</b>, where the books are made; <b>VizionPress</b>, where they're published; and the workshops where the rest gets built. One name, several doors, all of them open.</p>
+    <p class="eyebrow rv">MyVizionStudio · The Test Ground</p>
+    <h1 class="rv">Where good ideas come to <em>play.</em></h1>
+    <p class="lede rv">MyVizionStudio is the umbrella playground for <b>JonBeatz</b>, <b>DigitalStudioz</b>, <b>BookVizion</b> and <b>reWavz</b> — a side entity with no clients, no deadlines and no pressure, where the best designs, effects and UI/UX ideas get tried, broken, and dialed in before they graduate to the real sites.</p>
     <div class="hero-actions rv">
-      <a class="btn btn-gold" href="#family">Meet the family</a>
-      <a class="btn btn-ghost" href="https://bookvizion.com">Make a book&nbsp;→</a>
+      <a class="btn btn-acc" href="#playground">Enter the playground</a>
+      <a class="btn btn-ghost" href="#benches">See the benches</a>
     </div>
-    <p class="hero-note rv"><i>✦</i>&nbsp; This is the family's front porch. Each studio has its own door below — come in wherever you like.</p>
+    <p class="hero-note rv"><i>▸</i>&nbsp; Everything on this page is an experiment — including this page. Move your mouse. Scroll slow. Steal what works.</p>
+    <p class="scroll-cue rv">Scroll to play</p>
   </div>
 </section>
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track" id="marqueeTrack">
-    <span>BookVizion <i>✦</i></span><span>VizionPress <i>✦</i></span><span>WavWorkz <i>✦</i></span><span>reWavz <i>✦</i></span><span>DigitalStudioz <i>✦</i></span><span>One Family <i>✦</i></span>
+    <span>JonBeatz <i>✦</i></span><span>DigitalStudioz <i>✦</i></span><span>BookVizion <i>✦</i></span><span>reWavz <i>✦</i></span><span>Best Practices Only <i>✦</i></span><span>No Pressure <i>✦</i></span>
   </div>
 </div>
 
-<section id="name">
-  <div class="wrap about-grid">
-    <div class="about-art rv">
-      <div class="frame"><img src="assets/desk.jpg" alt="The night desk where the family's books begin"></div>
-      <div class="badge">
-        <img src="assets/mark.jpg" alt="">
-        <span><b>The Family Name</b><small>Held by Jon Beatz</small></span>
-      </div>
-    </div>
-    <div class="about-copy rv">
-      <p class="eyebrow">The Name</p>
-      <h2>Some names you build on. This one holds the door.</h2>
+<section id="idea">
+  <div class="wrap idea-grid">
+    <div class="idea-copy rv">
+      <p class="eyebrow">The Idea</p>
+      <h2>One roof. Four brands. Zero pressure.</h2>
       <div class="rule"></div>
-      <p>Every studio in the family grew out of one workshop and one habit: <b>make the thing properly, then make it beautiful</b>. The names multiplied — a press, a book studio, an audio bench — and MyVizionStudio is the name that was there first, the one over the door that covers them all.</p>
-      <p>So this page is simple on purpose. It's the porch light. Under it: a place to make picture books, a press that publishes them, a workshop rebuilding a classic music studio, and the studio that builds websites and apps.</p>
-      <p>If you're looking for the working doors, they're just below.</p>
+      <p>Every real site in the family has a job to do — sell the service, publish the book, ship the app. That makes them terrible places to experiment. So this is the other place: <b>a test ground that sits over all of them</b>, where a scroll effect, a layout, a color system or a wild interaction can be built just to see if it's any good.</p>
+      <p>The good stuff graduates — it gets carried into DigitalStudioz, BookVizion, reWavz and JonBeatz with the settings already dialed in. The rest gets deleted without ceremony. That's the whole business model.</p>
       <div class="stats">
-        <div><b>4</b><span>Studios &amp; workshops</span></div>
-        <div><b>4</b><span>Books on the shelf</span></div>
-        <div><b>1</b><span>Name over the door</span></div>
+        <div><b>4</b><span>Brands overhead</span></div>
+        <div><b>∞</b><span>Experiments allowed</span></div>
+        <div><b>0</b><span>Deadlines here</span></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="family" id="family">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">The Family</p>
-      <h2>Four doors, one workshop.</h2>
-      <p>Each studio has its own site and its own job. This is the map — pick a door.</p>
-    </div>
-    <div class="fam-grid">
-      <a class="fam rv" href="https://bookvizion.com">
-        <div class="art"><img src="assets/bookvizion.jpg" alt="BookVizion — a storybook castle under a starry sky"></div>
-        <div class="body">
-          <small>Make A Book</small>
-          <h3>BookVizion</h3>
-          <p>The storybook studio. Your stories, turned into real, published picture books — art, words and print handled together.</p>
-          <p class="go">bookvizion.com →</p>
-        </div>
-      </a>
-      <a class="fam rv" href="https://vizionpress.com">
-        <div class="art"><img src="assets/desk.jpg" alt="VizionPress — the publisher's desk at night"></div>
-        <div class="body">
-          <small>The Publisher</small>
-          <h3>VizionPress</h3>
-          <p>The companion press to BookVizion — the imprint where the family's books are printed, bound and sent into the world.</p>
-          <p class="go">vizionpress.com →</p>
-        </div>
-      </a>
-      <a class="fam rv" href="https://wavworkz.com">
-        <div class="art"><img src="assets/mixer.jpg" alt="WavWorkz — a golden mixing desk in a dark studio"></div>
-        <div class="body">
-          <small>The Audio Workshop</small>
-          <h3>WavWorkz</h3>
-          <p>The bench where reWavz — the rebuild of the classic Making Waves music studio — is being brought back, fader by fader.</p>
-          <p class="go">wavworkz.com →</p>
-        </div>
-      </a>
-      <a class="fam rv" href="https://digitalstudioz.com">
-        <div class="art"><img src="assets/dsz.jpg" alt="DigitalStudioz — the studio workshop"></div>
-        <div class="body">
-          <small>The Studio</small>
-          <h3>DigitalStudioz</h3>
-          <p>The workshop behind them all — websites, storybooks and apps, designed and built by Jon Beatz.</p>
-          <p class="go">digitalstudioz.com →</p>
-        </div>
-      </a>
+    <div class="rules rv">
+      <h3>House rules</h3>
+      <ul>
+        <li><b>Everything here is a test.</b> Nothing on this site has to ship, sell, or behave.</li>
+        <li><b>Best practices get collected.</b> When something works beautifully, it gets written down and reused everywhere.</li>
+        <li><b>Winners graduate.</b> Proven ideas move to the real sites, already tuned.</li>
+        <li><b>Losers get deleted.</b> No sunk cost, no hard feelings, no ceremony.</li>
+        <li><b>Anything goes.</b> 3D scroll tricks, wild color, strange layouts — if it's interesting, it belongs here first.</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section id="shelf">
+<section class="benches" id="benches">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow">From The Family Shelf</p>
-      <h2>Made here. Published here.</h2>
-      <p>The books the family has put into the world so far — created at BookVizion, published by VizionPress.</p>
+      <p class="eyebrow">The Benches</p>
+      <h2>One bench per brand. Scroll — they stack.</h2>
+      <p>Each brand gets a workbench here. As you scroll, the benches pile up like panels on a desk — that stacking is itself one of the experiments.</p>
     </div>
-    <div class="shelf-grid">
-      <article class="book rv">
-        <div class="cover bc-1">
-          <p class="k">Harlow · Book One</p>
-          <h3>Harlow's Accidental Journey</h3>
-          <p class="by">by Lois Farrell</p>
+    <article class="bench b-1 rv">
+      <p class="num">BENCH 01 — MUSIC &amp; BRAND</p>
+      <h3>JonBeatz</h3>
+      <p>Where the music identity plays: cover-art treatments, release-page layouts, bold type and motion that has to feel like a track sounds.</p>
+      <div class="chips"><span class="chip">Cover art systems</span><span class="chip">Release pages</span><span class="chip">Kinetic type</span><span class="chip">Artist-brand motion</span></div>
+      <p class="go"><a href="https://jon-beatz.com">jon-beatz.com →</a></p>
+    </article>
+    <article class="bench b-2 rv">
+      <p class="num">BENCH 02 — WEB &amp; PRODUCT</p>
+      <h3>DigitalStudioz</h3>
+      <p>The main workshop's sketchbook: layouts, scroll effects, components and full-page concepts get proven here before a client ever sees them.</p>
+      <div class="chips"><span class="chip">Layout systems</span><span class="chip">Scroll effects</span><span class="chip">Components</span><span class="chip">Page concepts</span></div>
+      <p class="go"><a href="https://digitalstudioz.com">digitalstudioz.com →</a></p>
+    </article>
+    <article class="bench b-3 rv">
+      <p class="num">BENCH 03 — STORYBOOK TOOLS</p>
+      <h3>BookVizion</h3>
+      <p>Product ideas for the book studio: ordering flows, showcase pages, flip-through ideas and tools for authors — tested as interfaces, not books.</p>
+      <div class="chips"><span class="chip">Order flows</span><span class="chip">Showcase pages</span><span class="chip">Author tools</span><span class="chip">Page-flip UI</span></div>
+      <p class="go"><a href="https://bookvizion.com">bookvizion.com →</a></p>
+    </article>
+    <article class="bench b-4 rv">
+      <p class="num">BENCH 04 — AUDIO UI</p>
+      <h3>reWavz</h3>
+      <p>The music-software bench: faders, meters, knobs and desk interactions. If a control feels right here, it earns its place in the app.</p>
+      <div class="chips"><span class="chip">Faders &amp; knobs</span><span class="chip">Meter animation</span><span class="chip">Desk layouts</span><span class="chip">Control feel</span></div>
+      <p class="go"><a href="https://rewavz.com">rewavz.com →</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="turntable" id="turntable">
+  <div class="tt-sticky">
+    <div class="tt-head">
+      <p class="eyebrow">The Turntable</p>
+      <h2>Keep scrolling — the ideas rotate.</h2>
+    </div>
+    <div class="tt-glow"></div>
+    <div class="tt-ghost" aria-hidden="true">PLAY</div>
+    <div class="tt-stage">
+      <div class="tt-ring" id="ttRing">
+        <div class="tt-card"><div class="glyph">▦</div><h3>Layout</h3><p>Grids, stacks and sticky scenes — structure that guides the eye.</p></div>
+        <div class="tt-card"><div class="glyph">↝</div><h3>Motion</h3><p>Scroll-driven everything. If it doesn't move with intent, it doesn't move.</p></div>
+        <div class="tt-card"><div class="glyph">◐</div><h3>Color</h3><p>One accent, used like it means it. Systems, not rainbows.</p></div>
+        <div class="tt-card"><div class="glyph">Aa</div><h3>Type</h3><p>Big, confident, readable. Type is the loudest design element there is.</p></div>
+        <div class="tt-card"><div class="glyph">⌁</div><h3>Sound</h3><p>Interfaces you can almost hear — faders, meters, tactility.</p></div>
+        <div class="tt-card"><div class="glyph">✦</div><h3>Delight</h3><p>The extra 5%: the hover, the sparkle, the thing they screenshot.</p></div>
+      </div>
+    </div>
+    <p class="tt-hint">A 3D carousel turned by your scroll</p>
+  </div>
+</section>
+
+<section class="playground" id="playground">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">The Playground</p>
+      <h2>Your turn. Flip the switches.</h2>
+      <p>These controls restyle this entire page, live. This is exactly the kind of dialing-in the test ground exists for — find the combination that feels right.</p>
+    </div>
+    <div class="pg-grid">
+      <div class="controls rv">
+        <div class="ctl">
+          <h3>Accent color</h3>
+          <div class="swatches">
+            <button class="swatch on" data-set="crimson" aria-label="Crimson accent"><span>Crimson</span></button>
+            <button class="swatch" data-set="gold" aria-label="Gold accent"><span>Gold</span></button>
+            <button class="swatch" data-set="bolt" aria-label="Bolt green accent"><span>Bolt</span></button>
+          </div>
         </div>
-        <div class="meta"><b>Harlow's Accidental Journey</b><span>A small dog, a big day out.</span><br><span class="pill">Published</span></div>
-      </article>
-      <article class="book rv">
-        <div class="cover bc-4">
-          <p class="k">A Christmas Keepsake</p>
-          <h3>The Night I Met Santa</h3>
-          <p class="by">by Jack Farrell</p>
+        <div class="ctl">
+          <h3>Overlays &amp; motion</h3>
+          <div class="toggles">
+            <button class="toggle" id="tgGrid">Layout grid overlay <span class="pill-sw"></span></button>
+            <button class="toggle on" id="tgMotion">Motion &amp; animation <span class="pill-sw"></span></button>
+          </div>
         </div>
-        <div class="meta"><b>The Night I Met Santa</b><span>A Christmas keepsake.</span><br><span class="pill">Published</span></div>
-      </article>
-      <article class="book rv">
-        <div class="cover bc-3">
-          <p class="k">Harlow · Book Two</p>
-          <h3>Harlow's Helping Paws</h3>
-          <p class="by">by Lois Farrell</p>
+        <p class="pg-note">The specimen card on the right <b>tilts in 3D</b> under your cursor and wears whatever accent you pick. When a setting feels perfect here, it graduates to the real sites with the numbers already known.</p>
+      </div>
+      <div class="stage rv">
+        <div class="specimen" id="specimen">
+          <p class="eyebrow tag">Specimen 001</p>
+          <h3>A card, mid-experiment.</h3>
+          <p>Glass edges, a lifted headline, depth on every layer. Hover it, tilt it, recolor it — this is the safest place in the whole studio to break something pretty.</p>
+          <div class="row">
+            <a class="btn btn-acc" href="#benches">Primary action</a>
+            <a class="btn btn-ghost" href="#idea">Secondary</a>
+          </div>
+          <p class="mini">Status: PLAYING · Accent: <span id="miniAccent">Crimson</span> · Grid: <span id="miniGrid">Off</span> · Motion: <span id="miniMotion">On</span></p>
         </div>
-        <div class="meta"><b>Harlow's Helping Paws</b><span>Harlow lends a paw.</span><br><span class="pill soon">In Production</span></div>
-      </article>
-      <article class="book rv">
-        <div class="cover bc-2">
-          <p class="k">A Hero's Tale</p>
-          <h3>Marmalade — The Hero</h3>
-          <p class="by">by Kerrie Mills</p>
-        </div>
-        <div class="meta"><b>Marmalade — The Hero</b><span>One brave cat, one stormy night.</span><br><span class="pill soon">In Production</span></div>
-      </article>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap rv">
-    <blockquote>“Imagination is everything. <em>The rest is craft.</em>”</blockquote>
-    <p>The Studio Motto — Hung Over Every Door</p>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap contact-grid">
-    <div class="rv">
-      <p class="eyebrow">Say Hello</p>
-      <h2>Knock on any door.</h2>
-      <div class="rule"></div>
-      <p>For a book, start at BookVizion. For a website or an app, DigitalStudioz. For anything else — or if you're not sure which door — this porch works too.</p>
-      <p class="mail">Prefer email? <a href="mailto:digitalstudioz822@gmail.com">digitalstudioz822@gmail.com</a></p>
-    </div>
-    <form id="contactForm" class="rv" novalidate>
-      <div><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-      <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      <div><label for="f-msg">Your message</label><textarea id="f-msg" name="message" required></textarea></div>
-      <button class="btn btn-gold" type="submit">Send it to the studio</button>
-      <p class="form-note">This form is being wired up — for now, email reaches us fastest.</p>
-      <p class="form-ok" id="formOk">✦ Noted on the porch. (The form is still being wired — please also send it by email so nothing is missed.)</p>
-    </form>
+    <blockquote>“Break it here. <em>Ship it there.</em>”</blockquote>
+    <p>The Test Ground Motto</p>
   </div>
 </section>
 
@@ -390,56 +420,166 @@ footer{border-top:1px solid var(--line-soft);padding:44px 0 54px;color:var(--ink
     <div class="foot">
       <a class="brand" href="#top">
         <img src="assets/mark.jpg" alt="" style="width:34px;height:34px;border-radius:8px">
-        <span><span class="word" style="font-size:1.12rem">My<b>Vizion</b>Studio</span><small>The Vizion Family Studio</small></span>
+        <span><span class="word" style="font-size:1.1rem">My<b>Vizion</b>Studio</span><small>The Test Ground</small></span>
       </a>
       <nav>
-        <a href="https://bookvizion.com">BookVizion</a>
-        <a href="https://vizionpress.com">VizionPress</a>
-        <a href="https://wavworkz.com">WavWorkz</a>
+        <a href="https://jon-beatz.com">JonBeatz</a>
         <a href="https://digitalstudioz.com">DigitalStudioz</a>
+        <a href="https://bookvizion.com">BookVizion</a>
+        <a href="https://rewavz.com">reWavz</a>
       </nav>
     </div>
     <div class="foot-base">
-      <span>© <span id="yr">2026</span> MyVizionStudio · A DigitalStudioz studio. All rights reserved.</span>
-      <span>The porch light stays on.</span>
+      <span>© <span id="yr">2026</span> MyVizionStudio · The umbrella test ground of the DigitalStudioz family. Experiments may be broken on purpose.</span>
+      <span><a href="mailto:digitalstudioz822@gmail.com">digitalstudioz822@gmail.com</a></span>
     </div>
   </div>
 </footer>
 
 <script>
 (function(){
-  var header=document.querySelector('header');
-  function onScroll(){header.classList.toggle('scrolled',window.scrollY>30)}
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var root=document.documentElement, body=document.body;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motionOn=!reduced;
 
+  /* header + progress */
+  var header=document.querySelector('header'), prog=document.getElementById('progress');
+  function onScrollHeader(){
+    header.classList.toggle('scrolled',window.scrollY>30);
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?(window.scrollY/h)*100:0)+'%';
+  }
+  window.addEventListener('scroll',onScrollHeader,{passive:true});onScrollHeader();
+
+  /* marquee */
   var track=document.getElementById('marqueeTrack');
   track.innerHTML+=track.innerHTML;
 
-  var hero=document.getElementById('hero');
-  for(var i=0;i<26;i++){
-    var s=document.createElement('span');
-    s.className='spark';
-    var sz=(2+Math.random()*3).toFixed(1);
-    s.style.width=sz+'px'; s.style.height=sz+'px';
-    s.style.left=(Math.random()*100)+'%';
-    s.style.top=(Math.random()*62)+'%';
-    s.style.setProperty('--d',(3.5+Math.random()*4).toFixed(1)+'s');
-    s.style.setProperty('--dl',(Math.random()*-6).toFixed(1)+'s');
-    hero.appendChild(s);
-  }
-
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
-  },{threshold:.12});
+  /* reveals */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 
-  document.getElementById('yr').textContent=new Date().getFullYear();
-
-  document.getElementById('contactForm').addEventListener('submit',function(ev){
-    ev.preventDefault();
-    document.getElementById('formOk').style.display='block';
-    ev.target.querySelector('button').textContent='Received on the porch ✦';
+  /* hero parallax art + 3D panels (pointer) */
+  var heroArt=document.getElementById('heroArt'), scene=document.getElementById('scene');
+  var panels=scene.querySelectorAll('.panel3d'), mx=0,my=0,tx=0,ty=0;
+  document.getElementById('hero').addEventListener('pointermove',function(e){
+    tx=(e.clientX/window.innerWidth-.5); ty=(e.clientY/window.innerHeight-.5);
   });
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY;
+    if(y<window.innerHeight*1.2) heroArt.style.transform='translateY('+(y*.22)+'px)';
+  },{passive:true});
+
+  /* dot-grid canvas */
+  var cv=document.getElementById('dots'), ctx=cv.getContext('2d'), W=0,H=0,px=-999,py=-999;
+  function sizeCanvas(){
+    var r=cv.parentElement.getBoundingClientRect();
+    W=cv.width=r.width; H=cv.height=r.height;
+  }
+  sizeCanvas(); window.addEventListener('resize',sizeCanvas);
+  cv.parentElement.addEventListener('pointermove',function(e){
+    var r=cv.getBoundingClientRect(); px=e.clientX-r.left; py=e.clientY-r.top;
+  });
+  cv.parentElement.addEventListener('pointerleave',function(){px=py=-999});
+  function accColor(){
+    return getComputedStyle(root).getPropertyValue('--acc-bright').trim()||'#ff6b6f';
+  }
+  function drawDots(){
+    ctx.clearRect(0,0,W,H);
+    var gap=34, col=accColor();
+    for(var x=gap/2;x<W;x+=gap){
+      for(var y=gap/2;y<H;y+=gap){
+        var dx=x-px, dy=y-py, d=Math.sqrt(dx*dx+dy*dy);
+        var lift=d<170?(1-d/170):0;
+        ctx.beginPath();
+        ctx.arc(x,y-lift*7,1.4+lift*2.2,0,6.2832);
+        ctx.fillStyle=lift>0.03?col:'rgba(242,240,234,0.16)';
+        ctx.globalAlpha=lift>0.03?0.25+lift*0.75:1;
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha=1;
+  }
+
+  /* turntable */
+  var tt=document.getElementById('turntable'), ring=document.getElementById('ttRing');
+  var cards=ring.children, N=cards.length, R=window.innerWidth<700?238:382;
+  for(var i=0;i<N;i++){
+    cards[i].style.transform='rotateY('+(i*360/N)+'deg) translateZ('+R+'px)';
+  }
+  var rot=0, rotT=0;
+  function ttProgress(){
+    var r=tt.getBoundingClientRect(), total=r.height-window.innerHeight;
+    var p=total>0?Math.min(1,Math.max(0,-r.top/total)):0;
+    return p;
+  }
+
+  /* main rAF loop */
+  function loop(){
+    mx+=(tx-mx)*.06; my+=(ty-my)*.06;
+    if(motionOn){
+      panels.forEach(function(p){
+        var d=parseFloat(p.dataset.depth||20);
+        p.style.transform='translate3d('+(-mx*d)+'px,'+(-my*d)+'px,0) rotateY('+(mx*10)+'deg) rotateX('+(-my*10)+'deg)';
+      });
+      drawDots();
+    }
+    rotT=ttProgress()*300;
+    rot+=(rotT-rot)*(motionOn?.09:1);
+    ring.style.transform='rotateX(-6deg) rotateY('+(-rot)+'deg)';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  /* specimen tilt */
+  var spec=document.getElementById('specimen');
+  if(spec&&window.matchMedia('(pointer:fine)').matches){
+    spec.addEventListener('pointermove',function(e){
+      var r=spec.getBoundingClientRect();
+      var rx=((e.clientY-r.top)/r.height-.5)*-13, ry=((e.clientX-r.left)/r.width-.5)*15;
+      spec.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';
+    });
+    spec.addEventListener('pointerleave',function(){spec.style.transform='rotateX(0) rotateY(0)'});
+  }
+
+  /* benches: subtle scale as they stack */
+  var benches=document.querySelectorAll('.bench');
+  window.addEventListener('scroll',function(){
+    benches.forEach(function(b,i){
+      if(i===benches.length-1)return;
+      var r=b.getBoundingClientRect(), next=benches[i+1].getBoundingClientRect();
+      var overlap=Math.min(1,Math.max(0,(r.bottom-next.top)/r.height));
+      b.style.transform='scale('+(1-overlap*.045)+') rotateX('+(overlap*2.2)+'deg)';
+      b.style.filter='brightness('+(1-overlap*.25)+')';
+    });
+  },{passive:true});
+
+  /* playground controls */
+  var names={crimson:'Crimson',gold:'Gold',bolt:'Bolt'};
+  document.querySelectorAll('.swatch').forEach(function(sw){
+    sw.addEventListener('click',function(){
+      document.querySelectorAll('.swatch').forEach(function(s){s.classList.remove('on')});
+      sw.classList.add('on');
+      root.dataset.accent=sw.dataset.set;
+      document.getElementById('miniAccent').textContent=names[sw.dataset.set];
+    });
+  });
+  var tgGrid=document.getElementById('tgGrid'), tgMotion=document.getElementById('tgMotion');
+  if(reduced){tgMotion.classList.remove('on');body.classList.add('no-motion');document.getElementById('miniMotion').textContent='Off';}
+  tgGrid.addEventListener('click',function(){
+    var on=body.classList.toggle('show-grid');
+    tgGrid.classList.toggle('on',on);
+    document.getElementById('miniGrid').textContent=on?'On':'Off';
+  });
+  tgMotion.addEventListener('click',function(){
+    motionOn=!motionOn;
+    tgMotion.classList.toggle('on',motionOn);
+    body.classList.toggle('no-motion',!motionOn);
+    document.getElementById('miniMotion').textContent=motionOn?'On':'Off';
+    if(!motionOn){ctx.clearRect(0,0,W,H);panels.forEach(function(p){p.style.transform='none'});}
+  });
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
 })();
 </script>
 </body>
